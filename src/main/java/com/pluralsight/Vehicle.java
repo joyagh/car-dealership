@@ -5,14 +5,14 @@ public class Vehicle {
     private String make, model, vehicleType, color;
     private double price;
 
-    public Vehicle(int vin, int year, int odometer, String make, String model, String vehicleType, String color, double price) {
+    public Vehicle(int vin, int year, String make, String model, String vehicleType, String color, int odometer, double price) {
         this.vin = vin;
         this.year = year;
-        this.odometer = odometer;
         this.make = make;
         this.model = model;
         this.vehicleType = vehicleType;
         this.color = color;
+        this.odometer = odometer;
         this.price = price;
     }
 }
