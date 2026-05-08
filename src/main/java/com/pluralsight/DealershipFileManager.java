@@ -11,8 +11,7 @@ public class DealershipFileManager {
     public Dealership getDealership() {
         Dealership dealership = null;
 
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName));
+        try( BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName))) {
 
             String line = bufferedReader.readLine();
             String[] info = line.split("\\|");
