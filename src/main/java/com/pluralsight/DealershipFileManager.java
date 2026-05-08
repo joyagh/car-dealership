@@ -33,6 +33,7 @@ public class DealershipFileManager {
                 int odometer = Integer.parseInt(vehicleInfo[6]);
                 double price = Double.parseDouble(vehicleInfo[7]);
             }
+            Vehicle vehicle = new Vehicle(vin, year, make, model, vehicleType, color, odometer, price);
         }
 
     }
