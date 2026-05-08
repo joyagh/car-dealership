@@ -42,28 +42,31 @@ public class Dealership {
     public void addVehicle(Vehicle vehicle){
         inventory.add(vehicle);
     }
-    public ArrayList<Vehicle> getVehicleByPrice(){
+    public ArrayList<Vehicle> getVehicleByPrice(double min, double max){
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByMakeModel(){
+    public ArrayList<Vehicle> getVehicleByMakeModel(String make, String model){
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByYear(){
+    public ArrayList<Vehicle> getVehicleByYear(int min, int max){
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByColor(){
+    public ArrayList<Vehicle> getVehicleByColor(String color){
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByMileage(){
+    public ArrayList<Vehicle> getVehicleByMileage(int min, int max){
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByType(){
+    public ArrayList<Vehicle> getVehicleByType(String vehicleType){
         return null;
+
+    }
+    public void removeVehicle(Vehicle vehicle){
 
     }
 }
