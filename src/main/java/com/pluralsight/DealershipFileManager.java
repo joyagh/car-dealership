@@ -11,7 +11,7 @@ public class DealershipFileManager {
     public Dealership getDealership() {
         Dealership dealership = null;
 
-        try( BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName))) {
 
             String line = bufferedReader.readLine();
             String[] info = line.split("\\|");
@@ -19,10 +19,10 @@ public class DealershipFileManager {
             String name = info[0];
             String address = info[1];
             String phoneNumber = info[2];
-            dealership = new Dealership(name, address,phoneNumber);
+            dealership = new Dealership(name, address, phoneNumber);
 
 
-            while(line != null) {
+            while (line != null) {
                 String[] vehicleInfo = line.split("\\|");
 
                 int vin = Integer.parseInt(vehicleInfo[0]);
@@ -46,5 +46,9 @@ public class DealershipFileManager {
         }
         return dealership;
 
+    }
 
+    public void saveDealership(Dealership dealership){
+
+    }
 }
