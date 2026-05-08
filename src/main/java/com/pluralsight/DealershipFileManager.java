@@ -14,6 +14,11 @@ public class DealershipFileManager {
 
             String line = bufferedReader.readLine();
             String[] info = line.split("\\|");
+
+            String name = info[0];
+            String address = info[1];
+            String phoneNumber = info[2];
+            dealership = new Dealership(name, address,phoneNumber);
         }
 
     }
