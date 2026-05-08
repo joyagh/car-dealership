@@ -36,4 +36,7 @@ public class Dealership {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+    public ArrayList<Vehicle> getAllVehicles(){
+        return inventory;
+    }
 }
