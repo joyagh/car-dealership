@@ -42,4 +42,28 @@ public class Dealership {
     public void addVehicle(Vehicle vehicle){
         inventory.add(vehicle);
     }
+    public ArrayList<Vehicle> getVehicleByPrice(){
+        return null;
+
+    }
+    public ArrayList<Vehicle> getVehicleByMakeModel(){
+        return null;
+
+    }
+    public ArrayList<Vehicle> getVehicleByYear(){
+        return null;
+
+    }
+    public ArrayList<Vehicle> getVehicleByColor(){
+        return null;
+
+    }
+    public ArrayList<Vehicle> getVehicleByMileage(){
+        return null;
+
+    }
+    public ArrayList<Vehicle> getVehicleByType(){
+        return null;
+
+    }
 }
