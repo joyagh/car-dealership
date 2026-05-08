@@ -13,6 +13,7 @@ public class DealershipFileManager {
             BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName));
 
             String line = bufferedReader.readLine();
+            String[] info = line.split("\\|");
         }
 
     }
