@@ -19,6 +19,20 @@ public class DealershipFileManager {
             String address = info[1];
             String phoneNumber = info[2];
             dealership = new Dealership(name, address,phoneNumber);
+
+
+            while(line != null){
+                String[] vehicleInfo = line.split("\\|");
+
+                int vin = Integer.parseInt(vehicleInfo[0]);
+                int year = Integer.parseInt(vehicleInfo[1]);
+                String make = vehicleInfo[2];
+                String model = vehicleInfo[3];
+                String vehicleType = vehicleInfo[4];
+                String color = vehicleInfo[5];
+                int odometer = Integer.parseInt(vehicleInfo[6]);
+                double price = Double.parseDouble(vehicleInfo[7]);
+            }
         }
 
     }
