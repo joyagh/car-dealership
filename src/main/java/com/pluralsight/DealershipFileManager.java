@@ -11,6 +11,9 @@ public class DealershipFileManager {
 
         try {
             BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName));
+
+            String line = bufferedReader.readLine();
         }
+
     }
 }
