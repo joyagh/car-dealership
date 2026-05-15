@@ -36,37 +36,51 @@ public class Dealership {
     public void setPhone(String phone) {
         this.phone = phone;
     }
-    public ArrayList<Vehicle> getAllVehicles(){
+
+    public ArrayList<Vehicle> getAllVehicles() {
         return inventory;
     }
-    public void addVehicle(Vehicle vehicle){
+
+    public void addVehicle(Vehicle vehicle) {
         inventory.add(vehicle);
     }
-    public ArrayList<Vehicle> getVehicleByPrice(double min, double max){
+
+    public ArrayList<Vehicle> getVehicleByPrice(double min, double max) {
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByMakeModel(String make, String model){
+
+    public ArrayList<Vehicle> getVehicleByMakeModel(String make, String model) {
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByYear(int min, int max){
+
+    public ArrayList<Vehicle> getVehicleByYear(int min, int max) {
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByColor(String color){
+
+    public ArrayList<Vehicle> getVehicleByColor(String color) {
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByMileage(int min, int max){
+
+    public ArrayList<Vehicle> getVehicleByMileage(int min, int max) {
         return null;
 
     }
-    public ArrayList<Vehicle> getVehicleByType(String vehicleType){
+
+    public ArrayList<Vehicle> getVehicleByType(String vehicleType) {
         return null;
 
     }
-    public void removeVehicle(Vehicle vehicle){
 
+    public void removeVehicle(Vehicle vehicle) {
+        for (int i = 0; i < inventory.size(); i++) {
+            if (inventory.get(i).getVin() == vehicle.getVin()) {
+                inventory.remove(i);
+
+            }
+        }
     }
 }
