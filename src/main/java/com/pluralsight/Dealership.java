@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Dealership {
     private String name, address, phone;
 
-    private ArrayList<Vehicle> inventory;
+    private ArrayList<Vehicle> inventory = new ArrayList<>();
 
     public Dealership(String name, String address, String phone) {
         this.name = name;
