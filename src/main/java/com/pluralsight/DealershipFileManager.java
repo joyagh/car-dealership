@@ -1,6 +1,5 @@
 package com.pluralsight;
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -13,16 +12,16 @@ public class DealershipFileManager {
 
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(fileName))) {
 
-            String line = bufferedReader.readLine();
-            String[] info = line.split("\\|");
+            String firstLine = bufferedReader.readLine();
+            String[] info = firstLine.split("\\|");
 
             String name = info[0];
             String address = info[1];
             String phoneNumber = info[2];
             dealership = new Dealership(name, address, phoneNumber);
 
-
-            while (line != null) {
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
                 String[] vehicleInfo = line.split("\\|");
 
                 int vin = Integer.parseInt(vehicleInfo[0]);
@@ -35,20 +34,18 @@ public class DealershipFileManager {
                 double price = Double.parseDouble(vehicleInfo[7]);
 
                 Vehicle vehicle = new Vehicle(vin, year, make, model, vehicleType, color, odometer, price);
-
                 dealership.addVehicle(vehicle);
-
-                line = bufferedReader.readLine();
             }
+
         } catch (IOException e) {
             System.out.println("Error reading file");
             e.printStackTrace();
         }
         return dealership;
+    }
+
+    public void saveDealership(Dealership dealership) {
 
     }
 
-    public void saveDealership(Dealership dealership){
-
-    }
 }

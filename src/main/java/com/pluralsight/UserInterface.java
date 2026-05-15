@@ -6,11 +6,12 @@ import java.util.Scanner;
 public class UserInterface {
     public static Scanner input = new Scanner(System.in);
     private static Dealership dealership;
+    private static ContractFileManager contractFileManager = new ContractFileManager();
 
     public static void display() {
         DealershipFileManager fileManager = new DealershipFileManager();
 
-        Dealership dealership = fileManager.getDealership();
+        dealership = fileManager.getDealership();
 
         boolean running = true;
 
@@ -28,6 +29,8 @@ public class UserInterface {
             System.out.println("7 - List ALL vehicles");
             System.out.println("8 - Add a vehicle");
             System.out.println("9 - Remove a vehicle");
+            System.out.println("10 - Sell a vehicle");
+            System.out.println("11 - Lease a vehicle");
             System.out.println("99 - Quit");
 
             System.out.print("Choose an option: ");
@@ -70,6 +73,14 @@ public class UserInterface {
 
                 case "9":
                     processRemoveVehicleRequest();
+                    break;
+
+                case "10":
+                    processSellVehicleRequest();
+                    break;
+
+                case "11":
+                    processLeaseVehicleRequest();
                     break;
 
                 case "99":
@@ -137,5 +148,79 @@ public class UserInterface {
     private static void processRemoveVehicleRequest() {
         System.out.println("Option not finished yet.");
     }
+private static void processSellVehicleRequest() {
+        System.out.println("\n--- Available Vehicles ---");
+        displayVehicles(dealership.getAllVehicles());
+
+        System.out.print("Enter the VIN of the vehicle to sell: ");
+        int vin = Integer.parseInt(input.nextLine());
+
+        Vehicle vehicle = findVehicleByVin(vin);
+        if (vehicle == null) {
+            System.out.println("Vehicle with that VIN not found.");
+            return;
+        }
+
+        System.out.print("Enter today's date (YYYYMMDD): ");
+        String date = input.nextLine();
+
+        System.out.print("Enter customer name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter customer email: ");
+        String email = input.nextLine();
+
+        System.out.print("Does the customer want to finance? (yes/no): ");
+        boolean wantsFinance = input.nextLine().equalsIgnoreCase("yes");
+
+        SalesContract contract = new SalesContract(date, name, email, vehicle, wantsFinance);
+        contractFileManager.saveContract(contract);
+        dealership.removeVehicle(vehicle);
+
+        System.out.printf("Sale complete! Total price: $%.2f%n", contract.getTotalPrice());
+        if (wantsFinance) {
+            System.out.printf("Monthly payment: $%.2f%n", contract.getMonthlyPayment());
+        }
+    }
+
+    private static void processLeaseVehicleRequest() {
+        System.out.println("\n--- Available Vehicles ---");
+        displayVehicles(dealership.getAllVehicles());
+
+        System.out.print("Enter the VIN of the vehicle to lease: ");
+        int vin = Integer.parseInt(input.nextLine());
+
+        Vehicle vehicle = findVehicleByVin(vin);
+        if (vehicle == null) {
+            System.out.println("Vehicle with that VIN not found.");
+            return;
+        }
+
+        System.out.print("Enter today's date (YYYYMMDD): ");
+        String date = input.nextLine();
+
+        System.out.print("Enter customer name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter customer email: ");
+        String email = input.nextLine();
+
+        LeaseContract contract = new LeaseContract(date, name, email, vehicle);
+        contractFileManager.saveContract(contract);
+        dealership.removeVehicle(vehicle);
+
+        System.out.printf("Lease complete! Total price: $%.2f%n", contract.getTotalPrice());
+        System.out.printf("Monthly payment: $%.2f%n", contract.getMonthlyPayment());
+    }
+
+    private static Vehicle findVehicleByVin(int vin) {
+        for (Vehicle v : dealership.getAllVehicles()) {
+            if (v.getVin() == vin) {
+                return v;
+            }
+        }
+        return null;
+    }
 }
+
 
